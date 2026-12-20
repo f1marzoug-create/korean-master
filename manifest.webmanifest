@@ -1,0 +1,17 @@
+{
+  "name": "KOREAN MASTER — تعلم الكورية",
+  "short_name": "Korean Master",
+  "description": "منصة عربية لتعلم اللغة الكورية لجميع الأعمار",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7fb",
+  "theme_color": "#0047a0",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
