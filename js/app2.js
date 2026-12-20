@@ -5,7 +5,7 @@
   const S = () => window.KM_S(), save = window.KM_SAVE, toast = window.KM_TOAST;
 
   function wordRow(w, opts){
-    const row = h('div','word','<div class="em">'+(w.emoji||'🔹')+'</div><div class="meta"><div class="ko">'+w.ko+'</div>'+
+    const row = h('div','word','<div class="meta"><div class="ko">'+w.ko+'</div>'+
       '<div class="muted ko">'+w.rr+'</div><div class="ar">'+w.ar+'</div></div>'+
       '<button class="speak" title="سمع">🔊</button>');
     row.querySelector('.speak').onclick = ()=>{ if (window.KM.speak(w.ko)) { window.KM.learnWord(w.ko); } };
