@@ -1,4 +1,4 @@
-const CACHE='km-v3';
+const CACHE='km-v4';
 const ASSETS=['./','./index.html','./css/app.css','./js/data.js','./js/tutor.js','./js/games.js','./js/app.js','./js/app2.js','./js/app3.js','./js/app4.js','./js/app5.js','./js/app6.js','./img/hero.jpg','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
