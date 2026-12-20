@@ -63,7 +63,8 @@
     '🏠':'home','📚':'book','🎮':'gamepad','📈':'chart','▶️':'play','▶':'play','➡️':'next','↩️':'back',
     '🔒':'lock','🗑️':'trash','✅':'check','🖼️':'image','✍️':'pencil','🎧':'headphones','🏆':'trophy',
     '🔢':'numbers','👋':'wave','👨‍👩‍👧':'family','🍚':'food','✈️':'travel','🧩':'puzzle','🧸':'child',
-    '🎒':'backpack','💼':'briefcase','🌿':'leaf','💬':'chat','🔥':'flame','⚠️':'warn','🗣️':'speaker'};
+    '🎒':'backpack','💼':'briefcase','🌿':'leaf','💬':'chat','🔗':'link','🔥':'flame','⚠️':'warn','🗣️':'speaker'};
+  const EMO_KEYS = Object.keys(EMO);
   const EMO_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]\u{FE0F}?/gu;
   function swapEmoji(root){
     if(!root || !window.I) return;
@@ -71,8 +72,8 @@
     const nodes=[]; let n; while((n=walker.nextNode())) nodes.push(n);
     nodes.forEach(node=>{
       const val = node.nodeValue;
-      if(!val || !EMO_RE.test(val)) { EMO_RE.lastIndex=0; return; }
-      EMO_RE.lastIndex=0;
+      if(!val) return;
+      if(!EMO_KEYS.some(k=>val.indexOf(k)>=0)) return;
       if(node.parentElement && node.parentElement.closest('.em,.e,[data-keep-emoji],.ic-svg')) return;
       const frag = document.createDocumentFragment();
       let buf = '';
@@ -90,8 +91,11 @@
           i += (EMO[two]?2:1);
         } else { buf += ch; i++; }
       }
-      if(buf) frag.appendChild(document.createTextNode(buf));
+      if(buf) frag.appendChild(document.createTextNode(buf.replace(/\uFE0F/g,'')));
       node.parentNode.replaceChild(frag, node);
+      // second pass: drop stray variation selectors left in sibling text
+      const sib = node.parentNode ? node.parentNode.childNodes : [];
+      for (const c of sib) { if (c.nodeType===3 && /\uFE0F/.test(c.nodeValue)) c.nodeValue = c.nodeValue.replace(/\uFE0F/g,''); }
     });
   }
 
