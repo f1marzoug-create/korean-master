@@ -166,7 +166,7 @@ window.KM_DATA = (function () {
       ]
     },
     {
-      id:'l3', title:'الأسرة والحياة اليومية', icon:'👨‍👩‍👧', level:'A1',
+      id:'l3', title:'الأسرة والحياة اليومية', icon:'🏠', level:'A1',
       paths:['kids7','teens','adults','seniors'],
       goal:'تحكي على العائلة والنهار.',
       vocab:['family','daily'],
