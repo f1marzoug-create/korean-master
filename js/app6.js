@@ -48,7 +48,7 @@
       });
       lv.appendChild(row);
       lv.appendChild(h('div','muted','المستوى الحالي: <b>'+(s.sublevel||'A1')+'</b>'));
-      const rq = h('button','btn primary block','🧪 اختبار مراجعة للمستوى '+(s.sublevel||'A1'));
+      const rq = h('button','btn primary block','اختبار مراجعة للمستوى '+(s.sublevel||'A1'));
       rq.onclick=()=>go('review');
       lv.appendChild(rq);
       host.appendChild(lv);
@@ -82,8 +82,8 @@
     host.querySelector('#m2').onclick=()=>{ s.mode='kids'; s.audioRate=0.85; save(); window.KM_APPLY(); toast('واجهة الأطفال'); };
     host.querySelector('#m3').onclick=()=>{ s.mode='seniors'; s.audioRate=0.7; save(); window.KM_APPLY(); toast('واجهة كبار السن'); };
 
-    host.appendChild(card('<button class="btn block" id="ach">🏆 الإنجازات</button>'+
-      '<button class="btn block" id="par" style="margin-top:8px">👨‍👩‍👧 لوحة الوالدين</button>'+
+    host.appendChild(card('<button class="btn block" id="ach">الإنجازات</button>'+
+      '<button class="btn block" id="par" style="margin-top:8px">لوحة الوالدين</button>'+
       '<button class="btn ghost block" id="pv" style="margin-top:8px">🔒 الخصوصية</button>'));
     host.querySelector('#ach').onclick=()=>go('achievements');
     host.querySelector('#par').onclick=()=>go('parents');
