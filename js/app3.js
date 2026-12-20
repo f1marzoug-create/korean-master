@@ -85,7 +85,7 @@
     function draw(){
       list.innerHTML='';
       D.vocab[active].forEach(w=>{
-        const row = h('div','word','<div class="em">'+w.emoji+'</div><div class="meta"><div class="ko">'+w.ko+'</div><div class="muted ko">'+w.rr+'</div><div class="ar">'+w.ar+'</div></div><button class="speak">🔊</button>');
+        const row = h('div','word','<div class="meta"><div class="ko">'+w.ko+'</div><div class="muted ko">'+w.rr+'</div><div class="ar">'+w.ar+'</div></div><button class="speak">🔊</button>');
         row.querySelector('.speak').onclick=()=>{ if(window.KM.speak(w.ko)) window.KM.learnWord(w.ko); };
         list.appendChild(row);
       });
@@ -137,7 +137,7 @@
     host.appendChild(h('h1',null,'محادثات يومية'));
     host.appendChild(h('p','muted','4 محادثات قصيرة. اضغط على أي سطر باش تسمعو، ولا سمع المحادثة كاملة.'));
     DIALOGUES.forEach(d=>{
-      const c = card('<div class="row" style="justify-content:space-between"><h3 style="margin:0">'+d.icon+' '+d.title+'</h3><button class="btn" id="all">🔊 الكل</button></div>');
+      const c = card('<div class="row" style="justify-content:space-between"><h3 style="margin:0">'+d.title+'</h3><button class="btn" id="all">🔊 الكل</button></div>');
       const box = h('div','dlg');
       d.lines.forEach((ln,i)=>{
         const row = h('div','line '+ln.who,'<div class="bub"><div class="ko" style="font-weight:700">'+ln.ko+'</div><div class="muted ko" style="font-size:.85em">'+ln.rr+'</div><div>'+ln.ar+'</div></div><button class="speak">🔊</button>');
@@ -228,7 +228,7 @@
       box.appendChild(c);
     });
     host.appendChild(box);
-    host.appendChild(card('<div class="row wrap"><button class="btn primary" id="slow">🐢 نطق بطيء</button><button class="btn" id="norm">🚶 نطق عادي</button></div><div class="muted" style="margin-top:8px">النطق البطيء مفيد لكبار السن والمبتدئين.</div>'));
+    host.appendChild(card('<div class="row wrap"><button class="btn primary" id="slow">نطق بطيء</button><button class="btn" id="norm">نطق عادي</button></div><div class="muted" style="margin-top:8px">النطق البطيء مفيد لكبار السن والمبتدئين.</div>'));
     host.querySelector('#slow').onclick=()=>{ window.KM.setRate(0.6); toast('سرعة الصوت: 0.6'); };
     host.querySelector('#norm').onclick=()=>{ window.KM.setRate(0.9); toast('سرعة الصوت: 0.9'); };
     host.appendChild(card('<div class="row wrap"><button class="btn primary" id="lg">🎧 لعبة الاستماع</button>'+(micAllowed?'<button class="btn red" id="sk">🎤 تحدث الآن</button>':'<span class="pill">الميكروفون مطفي من لوحة الوالدين</span>')+'</div>'));
