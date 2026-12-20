@@ -29,14 +29,14 @@ window.KM_GAMES = (function () {
     function step(){
       if(i>=rounds.length) return onDone(ok,rounds.length);
       const w=rounds[i];
-      const wrong=pick(pool.filter(x=>x.ar!==w.ar),2);
+      const wrong=pick(pool.filter(x=>x.ar!==w.ar),3);
       const opts=shuffle([w,...wrong]);
       stage.innerHTML='<div class="card center"><div class="pill">سؤال '+N(i+1,rounds.length)+'</div>'+
         '<div class="bigko ko" style="margin:14px 0">'+w.ko+'</div>'+
         '<div class="muted ko">'+w.rr+'</div><button class="btn ghost" id="sp">🔊 سمع</button></div>';
       const box=el('div','opts'); stage.appendChild(box);
       opts.forEach(o=>{
-        const b=el('button','opt',o.emoji+' '+o.ar);
+        const b=el('button','opt',o.ar);
         b.onclick=()=>{
           box.querySelectorAll('button').forEach(x=>x.disabled=true);
           if(o.ar===w.ar){b.classList.add('ok');ok++;}else{b.classList.add('no');[...box.children].forEach(c=>{if(c.textContent.includes(w.ar))c.classList.add('ok');});}
